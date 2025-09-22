@@ -1,0 +1,43 @@
+[gd_scene load_steps=10 format=3 uid="uid://e582uvu3bhnf"]
+
+[ext_resource type="Script" uid="uid://bw6yos4al0a6u" path="res://node_3d.gd" id="1_noarx"]
+[ext_resource type="PackedScene" uid="uid://chmquvio2r4aq" path="res://assets/Injured Run.fbx" id="2_a0tk4"]
+[ext_resource type="PackedScene" uid="uid://bgxnd3w632rw2" path="res://assets/Zombie Death.fbx" id="3_r3fl7"]
+[ext_resource type="PackedScene" uid="uid://570sx86klrsh" path="res://assets/Walking.fbx" id="4_jka67"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_noarx"]
+
+[sub_resource type="Sky" id="Sky_a0tk4"]
+sky_material = SubResource("ProceduralSkyMaterial_noarx")
+
+[sub_resource type="Environment" id="Environment_r3fl7"]
+background_mode = 2
+sky = SubResource("Sky_a0tk4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r3fl7"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jka67"]
+material = SubResource("StandardMaterial3D_r3fl7")
+size = Vector2(50, 50)
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_noarx")
+
+[node name="Injured Run" parent="." instance=ExtResource("2_a0tk4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.4219, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_r3fl7")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9655, 0.260403, 0, -0.260403, 0.9655, 0, 9.25749, 26.737)
+current = true
+
+[node name="Zombie Death" parent="." instance=ExtResource("3_r3fl7")]
+
+[node name="Walking" parent="." instance=ExtResource("4_jka67")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5634, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_jka67")
